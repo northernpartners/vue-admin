@@ -1,6 +1,6 @@
 # Vue Admin Panel Boilerplate: Installation Guide
 
-A minimal Vue 3 + Vite boilerplate for quickly creating admin panel mockups with JSON-based data.
+A minimal Vue 3 + Vite boilerplate for quickly creating admin panel mockups with JSON-based data and localStorage persistence.
 
 ## Prerequisites
 
@@ -80,20 +80,22 @@ npm install
 ```txt
 vue-admin-boilerplate/
 ├── public/
-│   └── data/                # JSON data files
-│       └── users.json
+│   └── data/                # JSON data files (initial seed data)
+│       ├── users.json
+│       └── projects.json
 ├── src/
 │   ├── components/
-│   │   └── Sidebar.vue
+│   │   └── Sidebar.vue      # Collapsible sidebar with Font Awesome icons
 │   ├── router/
 │   │   └── index.js
 │   ├── services/
-│   │   └── dataService.js
+│   │   └── dataService.js   # Data loading & localStorage persistence
 │   ├── stores/
 │   │   └── app.js
 │   ├── views/
 │   │   ├── Dashboard.vue
-│   │   └── Users.vue
+│   │   ├── Users.vue        # User management with avatars
+│   │   └── Projects.vue     # Project management with user assignment
 │   ├── App.vue
 │   ├── main.js
 │   └── style.css
@@ -152,23 +154,65 @@ pm2 save
 
 ---
 
-## 6. Adding New Views
+## 6. Features
 
-1. Create a new `.vue` file in `src/views/`
-2. Add the route in `src/router/index.js`
-3. Add a menu item in `src/components/Sidebar.vue`
+### Collapsible Sidebar
+- Toggle button to collapse/expand the sidebar
+- Font Awesome icons for menu items
+- Tooltips when collapsed
+
+### User Management
+- View users with avatars (via pravatar.cc)
+- Add new users
+- Edit user name, email, role, and status
+- Row-level action icons (visible on hover)
+
+### Project Management
+- View projects with status badges
+- Add new projects
+- Edit project name, description, and status
+- Assign users to projects (with avatar display)
+- Row-level action icons (visible on hover)
+
+### Data Persistence
+- Data loads from JSON files on first visit
+- All changes persist to localStorage
+- Survives page refreshes
+- Reset data by running `clearStorage()` in browser console
 
 ---
 
-## 7. Adding New Data
+## 7. Adding New Views
+
+1. Create a new `.vue` file in `src/views/`
+2. Add the route in `src/router/index.js`
+3. Add a menu item in `src/components/Sidebar.vue` with a Font Awesome icon
+
+---
+
+## 8. Adding New Data
 
 1. Create a JSON file in `public/data/` (e.g., `products.json`)
-2. Load it in your component:
+2. Add the storage key in `src/services/dataService.js`:
 
 ```js
-import { loadData } from '../services/dataService'
+const STORAGE_KEYS = {
+  'users.json': 'vue-admin-users',
+  'projects.json': 'vue-admin-projects',
+  'products.json': 'vue-admin-products'  // Add new key
+}
+```
 
+3. Load and save in your component:
+
+```js
+import { loadData, saveData } from '../services/dataService'
+
+// Load data
 const products = await loadData('products.json')
+
+// Save changes
+saveData('products.json', products.value)
 ```
 
 ---
@@ -184,4 +228,4 @@ const products = await loadData('products.json')
 
 ---
 
-*Vue 3 + Vite + TailwindCSS Admin Panel Boilerplate*
+*Vue 3 + Vite + TailwindCSS + Font Awesome Admin Panel Boilerplate*
