@@ -1,6 +1,6 @@
-# Vue Admin Panel Boilerplate: Installation Guide
+# Vue Admin Panel
 
-A minimal Vue 3 + Vite boilerplate for quickly creating admin panel mockups with JSON-based data and localStorage persistence.
+A Vue 3 admin panel using [FlyonUI](https://flyonui.com/) - a Tailwind CSS component library. Features JSON-based data with localStorage persistence.
 
 ## Prerequisites
 
@@ -78,31 +78,29 @@ npm install
 ## 3. Project Structure
 
 ```txt
-vue-admin-boilerplate/
+vue-admin/
 ├── public/
 │   └── data/                # JSON data files (initial seed data)
 │       ├── users.json
 │       └── projects.json
 ├── src/
 │   ├── components/
-│   │   └── Sidebar.vue      # Collapsible sidebar with Font Awesome icons
+│   │   ├── Navbar.vue       # Top navigation with dropdowns
+│   │   └── Sidebar.vue      # Collapsible drawer sidebar
 │   ├── router/
 │   │   └── index.js
 │   ├── services/
 │   │   └── dataService.js   # Data loading & localStorage persistence
-│   ├── stores/
-│   │   └── app.js
 │   ├── views/
-│   │   ├── Dashboard.vue
-│   │   ├── Users.vue        # User management with avatars
+│   │   ├── Dashboard.vue    # Stats overview
+│   │   ├── Users.vue        # User management with modals
 │   │   └── Projects.vue     # Project management with user assignment
 │   ├── App.vue
 │   ├── main.js
-│   └── style.css
+│   └── style.css            # Tailwind + FlyonUI configuration
 ├── index.html
 ├── package.json
-├── vite.config.js
-└── tailwind.config.js
+└── vite.config.js           # Vite configuration
 ```
 
 ---
@@ -157,22 +155,22 @@ pm2 save
 ## 6. Features
 
 ### Collapsible Sidebar
-- Toggle button to collapse/expand the sidebar
-- Font Awesome icons for menu items
-- Tooltips when collapsed
+- FlyonUI drawer component with mini-mode
+- Tabler icons via Iconify
+- Collapse button in footer
 
 ### User Management
 - View users with avatars (via pravatar.cc)
 - Add new users
 - Edit user name, email, role, and status
-- Row-level action icons (visible on hover)
+- Row-level action buttons with FlyonUI icon buttons
 
 ### Project Management
 - View projects with status badges
 - Add new projects
 - Edit project name, description, and status
 - Assign users to projects (with avatar display)
-- Row-level action icons (visible on hover)
+- Row-level action buttons with FlyonUI icon buttons
 
 ### Data Persistence
 - Data loads from JSON files on first visit
@@ -182,15 +180,55 @@ pm2 save
 
 ---
 
-## 7. Adding New Views
+## 7. FlyonUI Components
 
-1. Create a new `.vue` file in `src/views/`
-2. Add the route in `src/router/index.js`
-3. Add a menu item in `src/components/Sidebar.vue` with a Font Awesome icon
+This project uses [FlyonUI](https://flyonui.com/) - a Tailwind CSS v4 component library.
+
+### Configuration
+
+Tailwind CSS v4 and FlyonUI are configured in `src/style.css`:
+
+```css
+@import "tailwindcss";
+@plugin "flyonui" {
+  themes: corporate --default;
+}
+@plugin "@iconify/tailwind4";
+@import "flyonui/variants.css";
+@source "flyonui/dist/index.js";
+```
+
+### Available Components
+
+- **Buttons**: `btn btn-primary`, `btn btn-soft`, `btn btn-ghost`, `btn-circle`, `btn-text`
+- **Tables**: `table` with `row-hover` for hover effects
+- **Badges**: `badge badge-soft badge-success`, `badge badge-info`, `badge badge-secondary`
+- **Modals**: Custom implementation using `modal-dialog`, `modal-content`, `modal-header`, `modal-body`, `modal-footer`
+- **Avatars**: `avatar` with `w-8 rounded-full` for sizing
+- **Sidebar**: FlyonUI `drawer` with `overlay-minified:w-17` for collapsible mini-mode
+- **Forms**: `input`, `select`, `label label-text`, `checkbox checkbox-primary`
+
+### Icons
+
+Icons use Tabler via Iconify:
+```html
+<span class="icon-[tabler--pencil] size-5"></span>
+<span class="icon-[tabler--user-plus] size-5"></span>
+```
+
+See [Tabler Icons](https://tabler-icons.io/) for available icons.
 
 ---
 
-## 8. Adding New Data
+## 8. Adding New Views
+
+1. Create a new `.vue` file in `src/views/`
+2. Add the route in `src/router/index.js`
+3. Add a menu item in `src/components/Sidebar.vue` with a Tabler icon
+
+---
+
+## 9. Adding New Data
 
 1. Create a JSON file in `public/data/` (e.g., `products.json`)
 2. Add the storage key in `src/services/dataService.js`:
@@ -228,4 +266,4 @@ saveData('products.json', products.value)
 
 ---
 
-*Vue 3 + Vite + TailwindCSS + Font Awesome Admin Panel Boilerplate*
+*Vue 3 + Vite + TailwindCSS v4 + FlyonUI + Tabler Icons*
