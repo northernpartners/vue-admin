@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Vue Admin Panel Boilerplate Setup Script
+# Vue Admin Panel Setup Script
 # Usage: ./setup.sh
 
 set -e

@@ -121,7 +121,6 @@ const saveAssignments = () => {
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold">Projects</h1>
       <button @click="openAddModal" class="btn btn-primary">
-        <span class="icon-[tabler--plus] size-5"></span>
         Add Project
       </button>
     </div>
@@ -158,7 +157,7 @@ const saveAssignments = () => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="project in sortedProjects" :key="project.id" class="group hover:bg-base-200 transition-colors">
+            <tr v-for="project in sortedProjects" :key="project.id" class="row-hover">
               <td class="font-medium">{{ project.name }}</td>
               <td class="text-base-content/70">{{ project.description }}</td>
               <td>
@@ -173,7 +172,7 @@ const saveAssignments = () => {
               </td>
               <td>
                 <span 
-                  class="badge badge-soft"
+                  class="badge badge-soft text-xs"
                   :class="project.status === 'active' 
                     ? 'badge-success' 
                     : project.status === 'completed'
@@ -184,20 +183,20 @@ const saveAssignments = () => {
                 </span>
               </td>
               <td>
-                <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                <div class="flex gap-2 justify-end">
                   <button 
                     @click="openEditModal(project)"
-                    class="btn btn-circle btn-ghost btn-sm"
-                    title="Edit"
+                    class="btn btn-circle btn-text btn-sm"
+                    aria-label="Edit"
                   >
-                    <span class="icon-[tabler--edit] size-4"></span>
+                    <span class="icon-[tabler--pencil] size-5"></span>
                   </button>
                   <button 
                     @click="openAssignModal(project)"
-                    class="btn btn-circle btn-ghost btn-sm"
-                    title="Assign Users"
+                    class="btn btn-circle btn-text btn-sm"
+                    aria-label="Assign Users"
                   >
-                    <span class="icon-[tabler--user-plus] size-4"></span>
+                    <span class="icon-[tabler--user-plus] size-5"></span>
                   </button>
                 </div>
               </td>
@@ -207,9 +206,15 @@ const saveAssignments = () => {
       </div>
     </div>
 
+    <!-- Edit Project Backdrop -->
+    <div v-if="editingProject" class="fixed inset-0 bg-base-300/60 z-40" @click="closeEditModal"></div>
+    
     <!-- Edit/Add Project Modal -->
-    <div v-if="editingProject" class="overlay modal overlay-open:opacity-100 open" role="dialog" tabindex="-1">
-      <div class="modal-dialog">
+    <div 
+      v-if="editingProject"
+      class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+    >
+      <div class="modal-dialog overlay-open:mt-4 overlay-open:duration-300 mt-12 transition-all ease-out pointer-events-auto">
         <div class="modal-content">
           <div class="modal-header">
             <h3 class="modal-title">{{ isAddingNew ? 'Add Project' : 'Edit Project' }}</h3>
@@ -241,9 +246,15 @@ const saveAssignments = () => {
       </div>
     </div>
 
+    <!-- Assign Users Backdrop -->
+    <div v-if="assigningProject" class="fixed inset-0 bg-base-300/60 z-40" @click="closeAssignModal"></div>
+    
     <!-- Assign Users Modal -->
-    <div v-if="assigningProject" class="overlay modal overlay-open:opacity-100 open" role="dialog" tabindex="-1">
-      <div class="modal-dialog">
+    <div 
+      v-if="assigningProject"
+      class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+    >
+      <div class="modal-dialog overlay-open:mt-4 overlay-open:duration-300 mt-12 transition-all ease-out pointer-events-auto">
         <div class="modal-content">
           <div class="modal-header">
             <h3 class="modal-title">Assign Users to {{ assigningProject.name }}</h3>

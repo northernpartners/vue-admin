@@ -85,7 +85,7 @@
           aria-label="User menu"
         >
           <div class="avatar">
-            <div class="size-9 rounded-full">
+            <div class="w-9 rounded-full">
               <img src="https://i.pravatar.cc/150?u=admin" alt="Admin" />
             </div>
           </div>

@@ -12,6 +12,13 @@ app.use(router)
 app.mount('#app')
 
 // Initialize FlyonUI components after Vue mounts
-import('flyonui/flyonui').then(() => {
+import('flyonui/flyonui').then((module) => {
   window.HSStaticMethods?.autoInit()
+  
+  // Re-initialize on route changes
+  router.afterEach(() => {
+    setTimeout(() => {
+      window.HSStaticMethods?.autoInit()
+    }, 100)
+  })
 })

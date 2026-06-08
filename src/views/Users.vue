@@ -86,7 +86,6 @@ const saveUser = () => {
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold">Users</h1>
       <button @click="openAddModal" class="btn btn-primary">
-        <span class="icon-[tabler--plus] size-5"></span>
         Add User
       </button>
     </div>
@@ -128,7 +127,7 @@ const saveUser = () => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="user in sortedUsers" :key="user.id" class="group hover:bg-base-200 transition-colors">
+            <tr v-for="user in sortedUsers" :key="user.id" class="row-hover">
               <td>
                 <div class="flex items-center gap-3">
                   <div class="avatar">
@@ -143,20 +142,20 @@ const saveUser = () => {
               <td class="text-base-content/70">{{ user.role }}</td>
               <td>
                 <span 
-                  class="badge badge-soft"
+                  class="badge badge-soft text-xs"
                   :class="user.status === 'active' ? 'badge-success' : 'badge-secondary'"
                 >
                   {{ user.status }}
                 </span>
               </td>
               <td>
-                <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                <div class="flex gap-2 justify-end">
                   <button 
                     @click="openEditModal(user)"
-                    class="btn btn-circle btn-ghost btn-sm"
-                    title="Edit"
+                    class="btn btn-circle btn-text btn-sm"
+                    aria-label="Edit"
                   >
-                    <span class="icon-[tabler--edit] size-4"></span>
+                    <span class="icon-[tabler--pencil] size-5"></span>
                   </button>
                 </div>
               </td>
@@ -166,9 +165,15 @@ const saveUser = () => {
       </div>
     </div>
 
+    <!-- Backdrop -->
+    <div v-if="editingUser" class="fixed inset-0 bg-base-300/60 z-40" @click="closeModal"></div>
+    
     <!-- Edit User Modal -->
-    <div v-if="editingUser" class="overlay modal overlay-open:opacity-100 open" role="dialog" tabindex="-1">
-      <div class="modal-dialog">
+    <div 
+      v-if="editingUser"
+      class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+    >
+      <div class="modal-dialog overlay-open:mt-4 overlay-open:duration-300 mt-12 transition-all ease-out pointer-events-auto">
         <div class="modal-content">
           <div class="modal-header">
             <h3 class="modal-title">{{ isAddingNew ? 'Add User' : 'Edit User' }}</h3>
