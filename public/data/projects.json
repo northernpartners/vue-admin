@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Website Redesign", "description": "Modernize company website", "status": "active", "assignedUsers": [1, 2] },
+  { "id": 2, "name": "Mobile App", "description": "iOS and Android app development", "status": "active", "assignedUsers": [2, 4] },
+  { "id": 3, "name": "API Integration", "description": "Third-party API connections", "status": "completed", "assignedUsers": [1] },
+  { "id": 4, "name": "Database Migration", "description": "Move to PostgreSQL", "status": "pending", "assignedUsers": [] }
+]

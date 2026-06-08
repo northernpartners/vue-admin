@@ -6,6 +6,7 @@ const route = useRoute()
 const menuItems = [
   { path: '/dashboard', label: 'Dashboard', icon: '📊' },
   { path: '/users', label: 'Users', icon: '👥' },
+  { path: '/projects', label: 'Projects', icon: '📁' },
 ]
 </script>
 
