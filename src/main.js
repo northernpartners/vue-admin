@@ -10,3 +10,8 @@ app.use(createPinia())
 app.use(router)
 
 app.mount('#app')
+
+// Initialize FlyonUI components after Vue mounts
+import('flyonui/flyonui').then(() => {
+  window.HSStaticMethods?.autoInit()
+})
