@@ -1,10 +1,10 @@
 <script setup>
-import Navbar from './components/Navbar.vue'
-import Sidebar from './components/Sidebar.vue'
+import Navbar from '@/components/Navbar.vue'
+import Sidebar from '@/components/Sidebar.vue'
 </script>
 
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-background">
     <Navbar />
     <div class="flex">
       <Sidebar />

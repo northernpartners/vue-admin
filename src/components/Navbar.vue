@@ -1,22 +1,21 @@
 <script setup>
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 </script>
 
 <template>
-  <nav class="bg-white border-b border-gray-200 sticky top-0 z-10 h-[57px]">
+  <nav class="bg-card border-b border-border sticky top-0 z-10 h-[57px]">
     <div class="flex items-center justify-between h-full px-4">
       <!-- Logo -->
-      <a class="text-xl font-semibold text-gray-900" href="#">
+      <a class="text-xl font-semibold text-foreground" href="#">
         Admin Panel
       </a>
       
       <!-- Right side -->
       <div class="flex items-center gap-4">
-        <!-- User avatar -->
-        <img 
-          src="https://i.pravatar.cc/150?u=admin" 
-          alt="Admin" 
-          class="w-9 h-9 rounded-full"
-        />
+        <Avatar class="h-9 w-9">
+          <AvatarImage src="https://i.pravatar.cc/150?u=admin" alt="Admin" />
+          <AvatarFallback>AD</AvatarFallback>
+        </Avatar>
       </div>
     </div>
   </nav>
