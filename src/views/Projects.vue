@@ -177,7 +177,7 @@ const saveAssignments = () => {
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
-            <tr v-for="project in sortedProjects" :key="project.id" class="hover:bg-muted/50">
+            <tr v-for="project in sortedProjects" :key="project.id" class="hover:bg-muted group">
               <td class="px-4 py-3 font-medium text-foreground">{{ project.name }}</td>
               <td class="px-4 py-3 text-sm text-muted-foreground">{{ project.description }}</td>
               <td class="px-4 py-3">
@@ -197,11 +197,12 @@ const saveAssignments = () => {
                 </Badge>
               </td>
               <td class="px-4 py-3 text-right">
-                <div class="flex gap-2 justify-end">
+                <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
                   <Button 
                     @click="openEditModal(project)"
                     variant="ghost"
                     size="sm"
+                    class="hover:bg-white hover:border-gray-300 cursor-pointer"
                   >
                     Edit
                   </Button>
@@ -209,6 +210,7 @@ const saveAssignments = () => {
                     @click="openAssignModal(project)"
                     variant="ghost"
                     size="sm"
+                    class="hover:bg-white hover:border-gray-300 cursor-pointer"
                   >
                     Assign
                   </Button>

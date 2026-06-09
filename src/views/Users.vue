@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { loadData, saveData } from '@/services/dataService'
+import { Pencil, UserPlus } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -146,7 +147,7 @@ const saveUser = () => {
             </tr>
           </thead>
           <tbody class="divide-y divide-border">
-            <tr v-for="user in sortedUsers" :key="user.id" class="hover:bg-muted/50">
+            <tr v-for="user in sortedUsers" :key="user.id" class="hover:bg-muted group">
               <td class="px-4 py-3">
                 <div class="flex items-center gap-3">
                   <Avatar class="size-8">
@@ -164,13 +165,25 @@ const saveUser = () => {
                 </Badge>
               </td>
               <td class="px-4 py-3 text-right">
-                <Button 
-                  @click="openEditModal(user)"
-                  variant="ghost"
-                  size="sm"
-                >
-                  Edit
-                </Button>
+                <div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button
+                    @click="openEditModal(user)"
+                    variant="ghost"
+                    size="sm"
+                    class="hover:bg-white hover:border-gray-300 cursor-pointer"
+                  >
+                    <Pencil class="size-4" />
+                    Edit
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    class="hover:bg-white hover:border-gray-300 cursor-pointer"
+                  >
+                    <UserPlus class="size-4" />
+                    Assign
+                  </Button>
+                </div>
               </td>
             </tr>
           </tbody>
