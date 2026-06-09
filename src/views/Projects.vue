@@ -273,8 +273,8 @@ const saveAssignments = () => {
             class="flex items-center gap-3 p-2 rounded-lg hover:bg-accent"
           >
             <Checkbox 
-              :checked="assigningProject?.assignedUsers?.includes(user.id)"
-              @update:checked="toggleUser(user.id)"
+              :modelValue="assigningProject?.assignedUsers?.includes(user.id)"
+              @update:modelValue="toggleUser(user.id)"
             />
             <Avatar class="size-8">
               <AvatarImage :src="user.avatar" :alt="user.name" />
