@@ -13,7 +13,7 @@ const menuItems = [
 <template>
   <aside class="w-64 fixed left-0 top-[57px] h-[calc(100vh-57px)] bg-card border-r border-border hidden sm:flex flex-col">
     <nav class="flex-1 p-4">
-      <ul class="space-y-1">
+      <ul class="flex flex-col gap-1">
         <li v-for="item in menuItems" :key="item.path">
           <RouterLink 
             :to="item.path"

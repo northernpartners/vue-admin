@@ -3,10 +3,11 @@ import { ref, computed, onMounted } from 'vue'
 import { loadData, saveData } from '@/services/dataService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -148,7 +149,7 @@ const saveUser = () => {
             <tr v-for="user in sortedUsers" :key="user.id" class="hover:bg-muted/50">
               <td class="px-4 py-3">
                 <div class="flex items-center gap-3">
-                  <Avatar class="h-8 w-8">
+                  <Avatar class="size-8">
                     <AvatarImage :src="user.avatar" :alt="user.name" />
                     <AvatarFallback>{{ user.name[0] }}</AvatarFallback>
                   </Avatar>
@@ -177,50 +178,54 @@ const saveUser = () => {
       </div>
     </div>
 
-    <Dialog :open="!!editingUser" @update:open="closeModal">
-      <DialogContent class="sm:max-w-md">
+    <Dialog :open="!!editingUser" @update:open="() => closeModal()">
+      <DialogContent v-if="editingUser" class="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{{ isAddingNew ? 'Add User' : 'Edit User' }}</DialogTitle>
           <DialogDescription>
             {{ isAddingNew ? 'Create a new user account.' : 'Make changes to the user here.' }}
           </DialogDescription>
         </DialogHeader>
-        <div class="grid gap-4 py-4">
-          <div class="grid gap-2">
-            <Label for="name">Name</Label>
+        <FieldGroup class="py-4">
+          <Field>
+            <FieldLabel for="name">Name</FieldLabel>
             <Input id="name" v-model="editingUser.name" placeholder="Enter name" />
-          </div>
-          <div class="grid gap-2">
-            <Label for="email">Email</Label>
+          </Field>
+          <Field>
+            <FieldLabel for="email">Email</FieldLabel>
             <Input id="email" v-model="editingUser.email" type="email" placeholder="Enter email" />
-          </div>
-          <div class="grid gap-2">
-            <Label for="role">Role</Label>
+          </Field>
+          <Field>
+            <FieldLabel for="role">Role</FieldLabel>
             <Select v-model="editingUser.role">
               <SelectTrigger>
                 <SelectValue placeholder="Select role" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem v-for="role in roles" :key="role" :value="role">
-                  {{ role }}
-                </SelectItem>
+                <SelectGroup>
+                  <SelectItem v-for="role in roles" :key="role" :value="role">
+                    {{ role }}
+                  </SelectItem>
+                </SelectGroup>
               </SelectContent>
             </Select>
-          </div>
-          <div class="grid gap-2">
-            <Label for="status">Status</Label>
+          </Field>
+          <Field>
+            <FieldLabel for="status">Status</FieldLabel>
             <Select v-model="editingUser.status">
               <SelectTrigger>
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem v-for="status in statuses" :key="status" :value="status">
-                  {{ status }}
-                </SelectItem>
+                <SelectGroup>
+                  <SelectItem v-for="status in statuses" :key="status" :value="status">
+                    {{ status }}
+                  </SelectItem>
+                </SelectGroup>
               </SelectContent>
             </Select>
-          </div>
-        </div>
+          </Field>
+        </FieldGroup>
         <DialogFooter>
           <Button type="button" variant="outline" @click="closeModal">Cancel</Button>
           <Button type="button" @click="saveUser">Save</Button>

@@ -12,7 +12,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
       
       <!-- Right side -->
       <div class="flex items-center gap-4">
-        <Avatar class="h-9 w-9">
+        <Avatar class="size-9">
           <AvatarImage src="https://i.pravatar.cc/150?u=admin" alt="Admin" />
           <AvatarFallback>AD</AvatarFallback>
         </Avatar>

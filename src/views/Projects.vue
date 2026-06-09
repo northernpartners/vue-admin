@@ -3,11 +3,12 @@ import { ref, computed, onMounted } from 'vue'
 import { loadData, saveData } from '@/services/dataService'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -181,7 +182,7 @@ const saveAssignments = () => {
               <td class="px-4 py-3 text-sm text-muted-foreground">{{ project.description }}</td>
               <td class="px-4 py-3">
                 <div class="flex -space-x-2">
-                  <Avatar v-for="user in getAssignedUsers(project)" :key="user.id" class="h-8 w-8 border-2 border-background">
+                  <Avatar v-for="user in getAssignedUsers(project)" :key="user.id" class="size-8 border-2 border-background">
                     <AvatarImage :src="user.avatar" :alt="user.name" :title="user.name" />
                     <AvatarFallback>{{ user.name[0] }}</AvatarFallback>
                   </Avatar>
@@ -219,37 +220,39 @@ const saveAssignments = () => {
       </div>
     </div>
 
-    <Dialog :open="!!editingProject" @update:open="closeEditModal">
-      <DialogContent class="sm:max-w-md">
+    <Dialog :open="!!editingProject" @update:open="() => closeEditModal()">
+      <DialogContent v-if="editingProject" class="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{{ isAddingNew ? 'Add Project' : 'Edit Project' }}</DialogTitle>
           <DialogDescription>
             {{ isAddingNew ? 'Create a new project.' : 'Make changes to the project here.' }}
           </DialogDescription>
         </DialogHeader>
-        <div class="grid gap-4 py-4">
-          <div class="grid gap-2">
-            <Label for="project-name">Name</Label>
+        <FieldGroup class="py-4">
+          <Field>
+            <FieldLabel for="project-name">Name</FieldLabel>
             <Input id="project-name" v-model="editingProject.name" placeholder="Enter project name" />
-          </div>
-          <div class="grid gap-2">
-            <Label for="project-description">Description</Label>
+          </Field>
+          <Field>
+            <FieldLabel for="project-description">Description</FieldLabel>
             <Input id="project-description" v-model="editingProject.description" placeholder="Enter description" />
-          </div>
-          <div class="grid gap-2">
-            <Label for="project-status">Status</Label>
+          </Field>
+          <Field>
+            <FieldLabel for="project-status">Status</FieldLabel>
             <Select v-model="editingProject.status">
               <SelectTrigger>
                 <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem v-for="status in projectStatuses" :key="status" :value="status">
-                  {{ status }}
-                </SelectItem>
+                <SelectGroup>
+                  <SelectItem v-for="status in projectStatuses" :key="status" :value="status">
+                    {{ status }}
+                  </SelectItem>
+                </SelectGroup>
               </SelectContent>
             </Select>
-          </div>
-        </div>
+          </Field>
+        </FieldGroup>
         <DialogFooter>
           <Button type="button" variant="outline" @click="closeEditModal">Cancel</Button>
           <Button type="button" @click="saveProject">Save</Button>
@@ -257,15 +260,15 @@ const saveAssignments = () => {
       </DialogContent>
     </Dialog>
 
-    <Dialog :open="!!assigningProject" @update:open="closeAssignModal">
-      <DialogContent class="sm:max-w-md">
+    <Dialog :open="!!assigningProject" @update:open="() => closeAssignModal()">
+      <DialogContent v-if="assigningProject" class="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Assign Users</DialogTitle>
           <DialogDescription>
             Select users to assign to {{ assigningProject?.name }}
           </DialogDescription>
         </DialogHeader>
-        <div class="py-4 max-h-64 overflow-y-auto space-y-2">
+        <div class="py-4 max-h-64 overflow-y-auto flex flex-col gap-2">
           <div 
             v-for="user in users" 
             :key="user.id"
@@ -275,7 +278,7 @@ const saveAssignments = () => {
               :checked="assigningProject?.assignedUsers?.includes(user.id)"
               @update:checked="toggleUser(user.id)"
             />
-            <Avatar class="h-8 w-8">
+            <Avatar class="size-8">
               <AvatarImage :src="user.avatar" :alt="user.name" />
               <AvatarFallback>{{ user.name[0] }}</AvatarFallback>
             </Avatar>
