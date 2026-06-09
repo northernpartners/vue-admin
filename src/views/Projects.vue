@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { loadData, saveData } from '@/services/dataService'
+import { Pencil, UserPlus } from '@lucide/vue'
+import RowActions from '@/components/RowActions.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
@@ -197,24 +199,18 @@ const saveAssignments = () => {
                 </Badge>
               </td>
               <td class="px-4 py-3 text-right">
-                <div class="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button 
-                    @click="openEditModal(project)"
-                    variant="ghost"
-                    size="sm"
-                    class="hover:bg-white hover:border-gray-300 cursor-pointer"
-                  >
-                    Edit
-                  </Button>
-                  <Button 
-                    @click="openAssignModal(project)"
-                    variant="ghost"
-                    size="sm"
-                    class="hover:bg-white hover:border-gray-300 cursor-pointer"
-                  >
-                    Assign
-                  </Button>
-                </div>
+                <RowActions
+                  action-label="Assign"
+                  @edit="openEditModal(project)"
+                  @action="openAssignModal(project)"
+                >
+                  <template #edit-icon>
+                    <Pencil class="size-4" />
+                  </template>
+                  <template #action-icon>
+                    <UserPlus class="size-4" />
+                  </template>
+                </RowActions>
               </td>
             </tr>
           </tbody>
