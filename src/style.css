@@ -1,7 +1,1 @@
 @import "tailwindcss";
-@plugin "flyonui" {
-  themes: corporate --default;
-}
-@plugin "@iconify/tailwind4";
-@import "flyonui/variants.css";
-@source "flyonui/dist/index.js";

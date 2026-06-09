@@ -1,6 +1,6 @@
 # Vue Admin Panel
 
-A Vue 3 admin panel using [FlyonUI](https://flyonui.com/) - a Tailwind CSS component library. Features JSON-based data with localStorage persistence.
+A Vue 3 admin panel using [shadcn-vue](https://www.shadcn-vue.com/) - a Vue port of shadcn/ui. Features JSON-based data with localStorage persistence.
 
 ## Prerequisites
 
@@ -154,23 +154,22 @@ pm2 save
 
 ## 6. Features
 
-### Collapsible Sidebar
-- FlyonUI drawer component with mini-mode
-- Tabler icons via Iconify
-- Collapse button in footer
+### Sidebar
+- Simple navigation sidebar
+- Responsive layout
 
 ### User Management
 - View users with avatars (via pravatar.cc)
 - Add new users
 - Edit user name, email, role, and status
-- Row-level action buttons with FlyonUI icon buttons
+- Row-level action buttons
 
 ### Project Management
 - View projects with status badges
 - Add new projects
 - Edit project name, description, and status
 - Assign users to projects (with avatar display)
-- Row-level action buttons with FlyonUI icon buttons
+- Row-level action buttons
 
 ### Data Persistence
 - Data loads from JSON files on first visit
@@ -180,43 +179,57 @@ pm2 save
 
 ---
 
-## 7. FlyonUI Components
+## 7. shadcn-vue Components
 
-This project uses [FlyonUI](https://flyonui.com/) - a Tailwind CSS v4 component library.
+This project uses [shadcn-vue](https://www.shadcn-vue.com/) - a Vue port of shadcn/ui.
 
-### Configuration
+### Installation
 
-Tailwind CSS v4 and FlyonUI are configured in `src/style.css`:
+After setting up the base project, initialize shadcn-vue:
 
-```css
-@import "tailwindcss";
-@plugin "flyonui" {
-  themes: corporate --default;
-}
-@plugin "@iconify/tailwind4";
-@import "flyonui/variants.css";
-@source "flyonui/dist/index.js";
+```bash
+npx shadcn-vue@latest init
 ```
 
-### Available Components
+Follow the prompts and select:
+- **Style**: Default (or New York)
+- **Base color**: Slate (or another)
+- **CSS framework**: Tailwind CSS
 
-- **Buttons**: `btn btn-primary`, `btn btn-soft`, `btn btn-ghost`, `btn-circle`, `btn-text`
-- **Tables**: `table` with `row-hover` for hover effects
-- **Badges**: `badge badge-soft badge-success`, `badge badge-info`, `badge badge-secondary`
-- **Modals**: Custom implementation using `modal-dialog`, `modal-content`, `modal-header`, `modal-body`, `modal-footer`
-- **Avatars**: `avatar` with `w-8 rounded-full` for sizing
-- **Sidebar**: FlyonUI `drawer` with `overlay-minified:w-17` for collapsible mini-mode
-- **Forms**: `input`, `select`, `label label-text`, `checkbox checkbox-primary`
+### Adding Components
 
-### Icons
+Add shadcn-vue components as needed:
 
-Icons use Tabler via Iconify:
-```html
-<span class="icon-[tabler--pencil] size-5"></span>
-<span class="icon-[tabler--user-plus] size-5"></span>
+```bash
+npx shadcn-vue@latest add button
+npx shadcn-vue@latest add card
+npx shadcn-vue@latest add dialog
+npx shadcn-vue@latest add input
+npx shadcn-vue@latest add select
+npx shadcn-vue@latest add table
+npx shadcn-vue@latest add badge
+npx shadcn-vue@latest add avatar
 ```
 
-See [Tabler Icons](https://tabler-icons.io/) for available icons.
+### Usage Example
+
+```vue
+<template>
+  <Button variant="default">Click me</Button>
+  
+  <Dialog>
+    <DialogTrigger>Open</DialogTrigger>
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Edit User</DialogTitle>
+      </DialogHeader>
+      <!-- Content -->
+    </DialogContent>
+  </Dialog>
+</template>
+```
+
+See [shadcn-vue documentation](https://www.shadcn-vue.com/docs/components/accordion.html) for all available components.
 
 ---
 
@@ -224,7 +237,7 @@ See [Tabler Icons](https://tabler-icons.io/) for available icons.
 
 1. Create a new `.vue` file in `src/views/`
 2. Add the route in `src/router/index.js`
-3. Add a menu item in `src/components/Sidebar.vue` with a Tabler icon
+3. Add a menu item in `src/components/Sidebar.vue`
 
 ---
 
@@ -266,4 +279,4 @@ saveData('products.json', products.value)
 
 ---
 
-*Vue 3 + Vite + TailwindCSS v4 + FlyonUI + Tabler Icons*
+*Vue 3 + Vite + TailwindCSS + shadcn-vue*

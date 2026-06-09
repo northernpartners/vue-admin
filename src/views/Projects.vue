@@ -36,8 +36,8 @@ const toggleSort = (column) => {
 }
 
 const getSortIcon = (column) => {
-  if (sortColumn.value !== column) return 'icon-[tabler--arrows-sort]'
-  return sortDirection.value === 'asc' ? 'icon-[tabler--sort-ascending]' : 'icon-[tabler--sort-descending]'
+  if (sortColumn.value !== column) return '⇅'
+  return sortDirection.value === 'asc' ? '↑' : '↓'
 }
 
 onMounted(async () => {
@@ -120,83 +120,79 @@ const saveAssignments = () => {
   <div>
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold">Projects</h1>
-      <button @click="openAddModal" class="btn btn-primary">
+      <button @click="openAddModal" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
         Add Project
       </button>
     </div>
     
     <div v-if="loading" class="flex justify-center py-8">
-      <span class="loading loading-spinner loading-lg"></span>
+      <span class="text-gray-400">Loading...</span>
     </div>
     
-    <div v-else class="card">
+    <div v-else class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="table">
-          <thead>
+        <table class="w-full">
+          <thead class="bg-gray-50">
             <tr>
-              <th @click="toggleSort('name')" class="cursor-pointer hover:bg-base-200 select-none">
+              <th @click="toggleSort('name')" class="px-4 py-3 text-left text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-100">
                 <div class="flex items-center gap-1">
                   Name
-                  <span :class="getSortIcon('name')" class="size-4 text-base-content/50"></span>
+                  <span>{{ getSortIcon('name') }}</span>
                 </div>
               </th>
-              <th @click="toggleSort('description')" class="cursor-pointer hover:bg-base-200 select-none">
+              <th @click="toggleSort('description')" class="px-4 py-3 text-left text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-100">
                 <div class="flex items-center gap-1">
                   Description
-                  <span :class="getSortIcon('description')" class="size-4 text-base-content/50"></span>
+                  <span>{{ getSortIcon('description') }}</span>
                 </div>
               </th>
-              <th>Assigned Users</th>
-              <th @click="toggleSort('status')" class="cursor-pointer hover:bg-base-200 select-none">
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">Assigned Users</th>
+              <th @click="toggleSort('status')" class="px-4 py-3 text-left text-sm font-medium text-gray-700 cursor-pointer hover:bg-gray-100">
                 <div class="flex items-center gap-1">
                   Status
-                  <span :class="getSortIcon('status')" class="size-4 text-base-content/50"></span>
+                  <span>{{ getSortIcon('status') }}</span>
                 </div>
               </th>
-              <th class="text-right">Actions</th>
+              <th class="px-4 py-3 text-right text-sm font-medium text-gray-700">Actions</th>
             </tr>
           </thead>
-          <tbody>
-            <tr v-for="project in sortedProjects" :key="project.id" class="row-hover">
-              <td class="font-medium">{{ project.name }}</td>
-              <td class="text-base-content/70">{{ project.description }}</td>
-              <td>
-                <div class="avatar-group -space-x-3">
-                  <div v-for="user in getAssignedUsers(project)" :key="user.id" class="avatar">
-                    <div class="w-8 rounded-full">
-                      <img :src="user.avatar" :alt="user.name" :title="user.name" />
-                    </div>
-                  </div>
-                  <div v-if="!getAssignedUsers(project).length" class="text-base-content/50 text-sm">None</div>
+          <tbody class="divide-y divide-gray-200">
+            <tr v-for="project in sortedProjects" :key="project.id" class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-medium text-gray-900">{{ project.name }}</td>
+              <td class="px-4 py-3 text-sm text-gray-600">{{ project.description }}</td>
+              <td class="px-4 py-3">
+                <div class="flex -space-x-2">
+                  <img v-for="user in getAssignedUsers(project)" :key="user.id" :src="user.avatar" :alt="user.name" :title="user.name" class="w-8 h-8 rounded-full border-2 border-white" />
+                  <span v-if="!getAssignedUsers(project).length" class="text-sm text-gray-400">None</span>
                 </div>
               </td>
-              <td>
+              <td class="px-4 py-3">
                 <span 
-                  class="badge badge-soft text-xs"
+                  class="px-2 py-1 text-xs rounded-full"
                   :class="project.status === 'active' 
-                    ? 'badge-success' 
+                    ? 'bg-green-100 text-green-800' 
                     : project.status === 'completed'
-                      ? 'badge-info'
-                      : 'badge-secondary'"
+                      ? 'bg-blue-100 text-blue-800'
+                      : 'bg-gray-100 text-gray-800'"
                 >
                   {{ project.status }}
                 </span>
               </td>
-              <td>
+              <td class="px-4 py-3 text-right">
                 <div class="flex gap-2 justify-end">
                   <button 
                     @click="openEditModal(project)"
-                    class="btn btn-circle btn-text btn-sm"
+                    class="p-1 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded"
                     aria-label="Edit"
                   >
-                    <span class="icon-[tabler--pencil] size-5"></span>
+                    Edit
                   </button>
                   <button 
                     @click="openAssignModal(project)"
-                    class="btn btn-circle btn-text btn-sm"
+                    class="p-1 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded"
                     aria-label="Assign Users"
                   >
-                    <span class="icon-[tabler--user-plus] size-5"></span>
+                    Assign
                   </button>
                 </div>
               </td>
@@ -207,85 +203,73 @@ const saveAssignments = () => {
     </div>
 
     <!-- Edit Project Backdrop -->
-    <div v-if="editingProject" class="fixed inset-0 bg-base-300/60 z-40" @click="closeEditModal"></div>
+    <div v-if="editingProject" class="fixed inset-0 bg-black/50 z-40" @click="closeEditModal"></div>
     
     <!-- Edit/Add Project Modal -->
     <div 
       v-if="editingProject"
-      class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
-      <div class="modal-dialog overlay-open:mt-4 overlay-open:duration-300 mt-12 transition-all ease-out pointer-events-auto">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h3 class="modal-title">{{ isAddingNew ? 'Add Project' : 'Edit Project' }}</h3>
-            <button @click="closeEditModal" type="button" class="btn btn-text btn-circle btn-sm absolute end-3 top-3" aria-label="Close">
-              <span class="icon-[tabler--x] size-4"></span>
-            </button>
+      <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+          <h3 class="text-lg font-semibold">{{ isAddingNew ? 'Add Project' : 'Edit Project' }}</h3>
+          <button @click="closeEditModal" type="button" class="text-gray-400 hover:text-gray-600" aria-label="Close">✕</button>
+        </div>
+        <div class="p-4 space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <input v-model="editingProject.name" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter project name" />
           </div>
-          <div class="modal-body space-y-4">
-            <div>
-              <label class="label label-text">Name</label>
-              <input v-model="editingProject.name" type="text" class="input w-full" placeholder="Enter project name" />
-            </div>
-            <div>
-              <label class="label label-text">Description</label>
-              <input v-model="editingProject.description" type="text" class="input w-full" placeholder="Enter description" />
-            </div>
-            <div>
-              <label class="label label-text">Status</label>
-              <select v-model="editingProject.status" class="select w-full">
-                <option v-for="status in projectStatuses" :key="status" :value="status">{{ status }}</option>
-              </select>
-            </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+            <input v-model="editingProject.description" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter description" />
           </div>
-          <div class="modal-footer">
-            <button @click="closeEditModal" type="button" class="btn btn-soft btn-secondary">Cancel</button>
-            <button @click="saveProject" type="button" class="btn btn-primary">Save</button>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+            <select v-model="editingProject.status" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option v-for="status in projectStatuses" :key="status" :value="status">{{ status }}</option>
+            </select>
           </div>
+        </div>
+        <div class="flex justify-end gap-2 p-4 border-t border-gray-200">
+          <button @click="closeEditModal" type="button" class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Cancel</button>
+          <button @click="saveProject" type="button" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Save</button>
         </div>
       </div>
     </div>
 
     <!-- Assign Users Backdrop -->
-    <div v-if="assigningProject" class="fixed inset-0 bg-base-300/60 z-40" @click="closeAssignModal"></div>
+    <div v-if="assigningProject" class="fixed inset-0 bg-black/50 z-40" @click="closeAssignModal"></div>
     
     <!-- Assign Users Modal -->
     <div 
       v-if="assigningProject"
-      class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
-      <div class="modal-dialog overlay-open:mt-4 overlay-open:duration-300 mt-12 transition-all ease-out pointer-events-auto">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h3 class="modal-title">Assign Users to {{ assigningProject.name }}</h3>
-            <button @click="closeAssignModal" type="button" class="btn btn-text btn-circle btn-sm absolute end-3 top-3" aria-label="Close">
-              <span class="icon-[tabler--x] size-4"></span>
-            </button>
-          </div>
-          <div class="modal-body max-h-64 overflow-y-auto">
-            <label 
-              v-for="user in users" 
-              :key="user.id"
-              class="flex items-center gap-3 p-2 rounded-lg hover:bg-base-200 cursor-pointer"
-            >
-              <input 
-                type="checkbox" 
-                :checked="assigningProject.assignedUsers.includes(user.id)"
-                @change="toggleUser(user.id)"
-                class="checkbox checkbox-primary"
-              />
-              <div class="avatar">
-                <div class="w-8 rounded-full">
-                  <img :src="user.avatar" :alt="user.name" />
-                </div>
-              </div>
-              <span>{{ user.name }}</span>
-            </label>
-          </div>
-          <div class="modal-footer">
-            <button @click="closeAssignModal" type="button" class="btn btn-soft btn-secondary">Cancel</button>
-            <button @click="saveAssignments" type="button" class="btn btn-primary">Save</button>
-          </div>
+      <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+          <h3 class="text-lg font-semibold">Assign Users to {{ assigningProject.name }}</h3>
+          <button @click="closeAssignModal" type="button" class="text-gray-400 hover:text-gray-600" aria-label="Close">✕</button>
+        </div>
+        <div class="p-4 max-h-64 overflow-y-auto space-y-2">
+          <label 
+            v-for="user in users" 
+            :key="user.id"
+            class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 cursor-pointer"
+          >
+            <input 
+              type="checkbox" 
+              :checked="assigningProject.assignedUsers.includes(user.id)"
+              @change="toggleUser(user.id)"
+              class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+            />
+            <img :src="user.avatar" :alt="user.name" class="w-8 h-8 rounded-full" />
+            <span class="text-gray-900">{{ user.name }}</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 p-4 border-t border-gray-200">
+          <button @click="closeAssignModal" type="button" class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Cancel</button>
+          <button @click="saveAssignments" type="button" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Save</button>
         </div>
       </div>
     </div>
