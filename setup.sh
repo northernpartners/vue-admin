@@ -29,6 +29,15 @@ echo ""
 echo "📦 Installing dependencies..."
 npm install
 
+# Check for shadcn-vue components
+echo ""
+echo "🔧 Checking shadcn-vue components..."
+if [ ! -d "src/components/ui/button" ]; then
+    echo "⚠️  shadcn-vue components not found."
+    echo "   Run: npx shadcn-vue@latest init"
+    echo "   Then: npx shadcn-vue@latest add button card dialog input select badge avatar checkbox label field separator"
+fi
+
 echo ""
 echo "================================================"
 echo "✅ Setup complete!"

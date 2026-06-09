@@ -85,8 +85,9 @@ vue-admin/
 │       └── projects.json
 ├── src/
 │   ├── components/
-│   │   ├── Navbar.vue       # Top navigation with dropdowns
-│   │   └── Sidebar.vue      # Collapsible drawer sidebar
+│   │   ├── Navbar.vue       # Top navigation
+│   │   ├── Sidebar.vue      # Collapsible sidebar with icons
+│   │   └── ui/              # shadcn-vue components
 │   ├── router/
 │   │   └── index.js
 │   ├── services/
@@ -97,7 +98,7 @@ vue-admin/
 │   │   └── Projects.vue     # Project management with user assignment
 │   ├── App.vue
 │   ├── main.js
-│   └── style.css            # Tailwind + FlyonUI configuration
+│   └── style.css            # Tailwind CSS + shadcn-vue theme
 ├── index.html
 ├── package.json
 └── vite.config.js           # Vite configuration
@@ -179,54 +180,34 @@ pm2 save
 
 ---
 
-## 7. shadcn-vue Components
+## 7. shadcn-vue Setup
 
-This project uses [shadcn-vue](https://www.shadcn-vue.com/) - a Vue port of shadcn/ui.
+This project uses [shadcn-vue](https://www.shadcn-vue.com/) - a Vue port of shadcn/ui with Tailwind CSS v4.
 
-### Installation
-
-After setting up the base project, initialize shadcn-vue:
+### Already Installed Components
 
 ```bash
-npx shadcn-vue@latest init
+npx shadcn-vue@latest add button card dialog input select badge avatar checkbox label field separator
 ```
 
-Follow the prompts and select:
-- **Style**: Default (or New York)
-- **Base color**: Slate (or another)
-- **CSS framework**: Tailwind CSS
-
-### Adding Components
-
-Add shadcn-vue components as needed:
+### Install Additional Components
 
 ```bash
-npx shadcn-vue@latest add button
-npx shadcn-vue@latest add card
-npx shadcn-vue@latest add dialog
-npx shadcn-vue@latest add input
-npx shadcn-vue@latest add select
-npx shadcn-vue@latest add table
-npx shadcn-vue@latest add badge
-npx shadcn-vue@latest add avatar
+npx shadcn-vue@latest add <component-name>
 ```
 
-### Usage Example
+### Skills & MCP (Optional)
 
-```vue
-<template>
-  <Button variant="default">Click me</Button>
-  
-  <Dialog>
-    <DialogTrigger>Open</DialogTrigger>
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Edit User</DialogTitle>
-      </DialogHeader>
-      <!-- Content -->
-    </DialogContent>
-  </Dialog>
-</template>
+Install shadcn-vue skills for AI assistance:
+
+```bash
+npx skills add unovue/shadcn-vue
+```
+
+Initialize MCP server for VS Code:
+
+```bash
+npx shadcn-vue@latest mcp init --client vscode
 ```
 
 See [shadcn-vue documentation](https://www.shadcn-vue.com/docs/components/accordion.html) for all available components.
